@@ -1,20 +1,15 @@
-import Students from "../components/Students";
-import Users from "../hooks/Users";
-import { Button } from "../components/ui/button";
+import Users from '../hooks/Users'
 
 const Service = () => {
-  return (
-    <div>
-        <Button variant="destructive">Delete</Button>
-        <Button variant="outline">outline</Button>
-        <Button variant="secondary">secondary</Button>
-        <Button variant="ghost">ghost</Button>
-        <h1>This is {name}</h1>
-        <Users />
-        <Students name="user" age={20} />    
+    return (
+        <div className="p-5">
+            <h1>Service Page</h1>
 
-    </div>
-  )
+            <p>Our Services</p>
+
+            <Users />
+        </div>
+    )
 }
 
 export default Service

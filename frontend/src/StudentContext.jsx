@@ -1,3 +1,2 @@
-import { createContext } from "react";
-
-export const StudentsContext = createContext(null);
+import { createContext} from "react";
+export const StudentContext = createContext();

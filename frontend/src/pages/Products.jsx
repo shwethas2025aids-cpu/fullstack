@@ -1,73 +1,62 @@
+import { useState, useEffect } from 'react'
 import axios from 'axios'
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Button } from '@base-ui/react'
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle
-} from '@/components/ui/card'
 
 const Products = () => {
 
-  const [products, setProducts] = useState([])
+    const [products, setProducts] = useState([])
 
-  const getProducts = async () => {
-    
-      const response = await axios.get(
-        'https://fakestoreapi.com/products'
-      )
-      setProducts(response.data)
-    
-  }
+    const getProducts = async () => {
+        try {
+            const response = await axios.get(
+                'https://fakestoreapi.com/products'
+            )
 
-  useEffect(() => {
-    getProducts()
-  }, [])
+            setProducts(response.data)
+        } catch (error) {
+            console.log(error)
+        }
+    }
 
-  return (
-    <div>
-      <h1 className="text-6xl pl-96 ml-76 ">Products</h1>
-      
+    useEffect(() => {
+        getProducts()
+    }, [])
 
-      <div className="grid grid-cols-2 ">
+    return (
+        <div className="p-5">
+            <h1 className="text-2xl font-bold">Products Page</h1>
 
-        {products.map((product) => (
-          <Card key={product.id}>
+            <p>Welcome to the Products page!</p>
 
-            <CardHeader>
-              <CardTitle>
-                <h3 className="text-lg">
-                  {product.title}
-                </h3>
-              </CardTitle>
-            </CardHeader>
+            <div className="grid grid-cols-3 gap-5 p-5">
 
-            <CardContent>
+                {products.map((product) => (
+                    <div key={product.id} className="border p-4 rounded">
 
-              <img
-                src={product.image}
-                alt={product.title}
-                className="h-40 w-full object-contain mb-4"
-              />
+                        <img
+                            src={product.image}
+                            alt={product.title}
+                            className="h-40 w-full object-contain"
+                        />
 
-              <p>Price: ${product.price}</p>
+                        <h2 className="font-bold mt-3">
+                            {product.title}
+                        </h2>
 
-              <Button>
-                <Link to={`/productDetails/${product.id}`}>
-                  View Details
-                </Link>
-              </Button>
+                        <p>${product.price.toFixed(2)}</p>
 
-            </CardContent>
+                        <Link to={`/productDetails/${product.id}`}>
+                            <button className="bg-blue-500 text-white p-2 mt-2 rounded">
+                                View Details
+                            </button>
+                        </Link>
 
-          </Card>
-        ))}
+                    </div>
+                ))}
 
-      </div>
-    </div>
-  )
+            </div>
+        </div>
+    )
 }
 
 export default Products

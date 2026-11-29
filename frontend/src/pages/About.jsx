@@ -1,16 +1,23 @@
+import Parent from '@/components/ui/Parent'
 import Count from '../hooks/Count'
-import Parent from '../components/Parent'
-import { StudentsContext } from "../context/StudentsContext";
+import { StudentContext } from '@/StudentContext'
 
 const About = () => {
-  return (
-    <div>
-      <StudentsContext.Provider value="Tarunika">
-        <Parent />
-      </StudentsContext.Provider>
-      <Count />
-    </div>
-  )
+    let StudentName = "Shwetha"
+    return (
+        <div className="flex flex-col items-center gap-4 p-5">
+
+            <h1>About Page</h1>
+
+            
+
+            <Count />
+
+            <StudentContext.Provider value={StudentName}>
+            <Parent />
+            </StudentContext.Provider>
+        </div>
+    )
 }
 
 export default About

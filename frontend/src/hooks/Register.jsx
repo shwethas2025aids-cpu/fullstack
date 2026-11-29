@@ -1,80 +1,101 @@
-import React, { useState } from "react";
-import { Input } from "../components/ui/input";
-import { Button } from "../components/ui/button";
-import { Label } from "../components/ui/label";
-import { z } from "zod";
+import React from 'react'
+import { useForm } from 'react-hook-form'
+import { z } from 'zod'
+import { zodResolver } from '@hookform/resolvers/zod'
 
-const RegisterSchema = z.object({
-  name: z.string().min(3, "name must have minimum of 3 letters"),
-  email: z.string().email("Enter Valid Email"),
-  password: z.string().min(8, "Password must have minimum of 8 letters"),
-});
+const registerSchema = z.object({
+    name: z.string().min(3, {
+        message: "Name should be at least 3 characters long"
+    }),
+
+    email: z.string().email({
+        message: "Invalid email address"
+    }),
+
+    password: z.string().min(6, {
+        message: "Password should be at least 6 characters long"
+    })
+})
 
 const Register = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: "",
-  });
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({
-      ...formData, // to preserve other fields
-      [name]: value,
-    });
-  };
+    const {
+        register,
+        handleSubmit,
+        formState: { errors }
+    } = useForm({
+        resolver: zodResolver(registerSchema)
+    })
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const result = RegisterSchema.safeParse(formData);
-    if (result.success) {
-      console.log("Validation successful");
-      console.log(formData);
-    } else {
-      alert("❌"+result.error.issues[0].message);
+    const onSubmit = (data) => {
+        console.log("Registration Details:", data)
+        alert("Registration Successful!")
     }
-    console.log(formData);
-  };
 
-  return (
-    <div>
-      <h1>Register Form</h1>
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="name">Name:</label>
-        <input
-          type="text"
-          name="name"
-          onChange={handleChange}
-          value={formData.name}
-          placeholder="Enter your name"
-        />
-        <br />
+    return (
+        <div className="flex flex-col items-center justify-center p-6">
 
-        <label htmlFor="email">Email:</label>
-        <input
-          type="email"
-          name="email"
-          onChange={handleChange}
-          value={formData.email}
-          placeholder="Enter your email"
-        />
-        <br />
+            <h1 className="text-2xl font-bold mb-4">
+                Register Form
+            </h1>
 
-        <label htmlFor="password">Password:</label>
-        <input
-          type="password"
-          name="password"
-          onChange={handleChange}
-          value={formData.password}
-          placeholder="Enter your password"
-        />
-        <br />
+            <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="flex flex-col gap-3 w-80"
+            >
 
-        <button type="submit">Submit</button>
-      </form>
-    </div>
-  );
-};
+                <label htmlFor="name">Name</label>
+                <input
+                    id="name"
+                    type="text"
+                    placeholder="Enter your name"
+                    {...register("name")}
+                    className="border p-2 rounded"
+                />
+                {errors.name && (
+                    <p className="text-red-500">
+                        {errors.name.message}
+                    </p>
+                )}
 
-export default Register;
+                <label htmlFor="email">Email</label>
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="Enter your email"
+                    {...register("email")}
+                    className="border p-2 rounded"
+                />
+                {errors.email && (
+                    <p className="text-red-500">
+                        {errors.email.message}
+                    </p>
+                )}
+
+                <label htmlFor="password">Password</label>
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Enter your password"
+                    {...register("password")}
+                    className="border p-2 rounded"
+                />
+                {errors.password && (
+                    <p className="text-red-500">
+                        {errors.password.message}
+                    </p>
+                )}
+
+                <button
+                    type="submit"
+                    className="bg-blue-600 text-white p-2 rounded"
+                >
+                    SUBMIT
+                </button>
+
+            </form>
+        </div>
+    )
+}
+
+export default Register

@@ -1,12 +1,12 @@
 import React from 'react'
 import Child from './Child'
 
-const Parents = () => {
+const Parent = () => {
   return (
     <div>
-        <Child />
+      <Child/>
     </div>
   )
 }
 
-export default Parents
+export default Parent
