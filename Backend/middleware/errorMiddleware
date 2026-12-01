@@ -4,4 +4,4 @@ const errorHandler=(err,req, res,next)=>{
         message:err.message||"Internal server error"
     })
 }
-modules.export=errorHandler
+module.exports=errorHandler

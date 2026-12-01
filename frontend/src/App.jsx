@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 
 import Navbar from './components/ui/Navbar'
-
+import Task from './pages/Task'
 import Home from './pages/Home'
 import About from './pages/About'
 import Service from './pages/Service'
@@ -18,7 +18,7 @@ const App = () => {
             <Routes>
 
                 <Route path="/" element={<Home />} />
-
+                
                 <Route path="/about" element={<About />} />
 
                 <Route path="/service" element={<Service />} />
@@ -31,7 +31,7 @@ const App = () => {
                     path="/productDetails/:id"
                     element={<ProductDetails />}
                 />
-
+                <Route path="/tasks" element={<Task />} />
             </Routes>
         </>
     )
