@@ -9,11 +9,12 @@ const createTask = async (req, res, next) => {
         const task = await Task.create({
             title,
             description,
-            priority
+            priority,
+            user: req.user.id
         });
 
         res.status(201).json({
-            msg: "task created",
+            msg: "Task created successfully",
             data: task
         });
 
@@ -25,7 +26,12 @@ const createTask = async (req, res, next) => {
 // POST API - Create Multiple Tasks
 const createMultipleTasks = async (req, res, next) => {
     try {
-        const tasks = await Task.insertMany(req.body);
+        const tasksWithUser = req.body.map(task => ({
+            ...task,
+            user: req.user.id
+        }));
+
+        const tasks = await Task.insertMany(tasksWithUser);
 
         res.status(201).json({
             msg: "Multiple tasks created successfully",
@@ -40,7 +46,9 @@ const createMultipleTasks = async (req, res, next) => {
 // GET API - Get All Tasks
 const getTasks = async (req, res, next) => {
     try {
-        const tasks = await Task.find();
+        const tasks = await Task.find({
+            user: req.user.id
+        });
 
         res.status(200).json({
             msg: "Tasks fetched successfully",
@@ -55,7 +63,10 @@ const getTasks = async (req, res, next) => {
 // GET API - Get Task By ID
 const getTaskById = async (req, res, next) => {
     try {
-        const task = await Task.findById(req.params.id);
+        const task = await Task.findOne({
+            _id: req.params.id,
+            user: req.user.id
+        });
 
         if (!task) {
             return res.status(404).json({
@@ -75,9 +86,14 @@ const getTaskById = async (req, res, next) => {
 // PUT API - Update Task
 const updateTask = async (req, res, next) => {
     try {
-        const task = await Task.findByIdAndUpdate(
-            req.params.id,
-            req.body,
+        const { title, description, status, priority } = req.body;
+
+        const task = await Task.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                user: req.user.id
+            },
+            { title, description, status, priority },
             { new: true, runValidators: true }
         );
 
@@ -100,7 +116,10 @@ const updateTask = async (req, res, next) => {
 // DELETE API - Delete Task
 const deleteTask = async (req, res, next) => {
     try {
-        const task = await Task.findByIdAndDelete(req.params.id);
+        const task = await Task.findOneAndDelete({
+            _id: req.params.id,
+            user: req.user.id
+        });
 
         if (!task) {
             return res.status(404).json({
@@ -120,10 +139,9 @@ const deleteTask = async (req, res, next) => {
 
 module.exports = {
     createTask,
+    createMultipleTasks,
     getTasks,
     getTaskById,
     updateTask,
-    createMultipleTasks,
     deleteTask
 };
-
