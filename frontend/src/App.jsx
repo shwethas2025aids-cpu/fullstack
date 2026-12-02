@@ -1,3 +1,4 @@
+
 import { Routes, Route } from 'react-router-dom'
 
 import Navbar from './components/ui/Navbar'
@@ -8,6 +9,8 @@ import Service from './pages/Service'
 import Contact from './pages/Contact'
 import Products from './pages/Products'
 import ProductDetails from './pages/ProductDetails'
+import Register from './hooks/Register'
+import Login from './pages/Login'
 
 const App = () => {
 
@@ -18,7 +21,7 @@ const App = () => {
             <Routes>
 
                 <Route path="/" element={<Home />} />
-                
+
                 <Route path="/about" element={<About />} />
 
                 <Route path="/service" element={<Service />} />
@@ -31,7 +34,14 @@ const App = () => {
                     path="/productDetails/:id"
                     element={<ProductDetails />}
                 />
+
                 <Route path="/tasks" element={<Task />} />
+
+                {/* Authentication Routes */}
+                <Route path="/register" element={<Register />} />
+
+                <Route path="/login" element={<Login />} />
+
             </Routes>
         </>
     )
