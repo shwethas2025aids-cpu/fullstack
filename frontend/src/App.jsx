@@ -11,6 +11,7 @@ import Products from './pages/Products'
 import ProductDetails from './pages/ProductDetails'
 import Register from './hooks/Register'
 import Login from './pages/Login'
+import AIChat from './pages/AIChat';
 
 const App = () => {
 
@@ -41,6 +42,8 @@ const App = () => {
                 <Route path="/register" element={<Register />} />
 
                 <Route path="/login" element={<Login />} />
+
+                <Route path="/ai-chat" element={<AIChat />} />
 
             </Routes>
         </>

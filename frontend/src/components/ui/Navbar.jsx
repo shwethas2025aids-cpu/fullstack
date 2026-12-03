@@ -23,6 +23,8 @@ const Navbar = () => {
 
             <Link to="/register">Register</Link>
 
+            <Link to="/ai-chat">AI Chat</Link>
+
         </nav>
     )
 }

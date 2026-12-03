@@ -32,6 +32,8 @@ app.get('/', (req, res) => {
     res.send("My backend server is working!");
 });
 
+app.use('/ai', require('./routes/aiRoutes'));
+
 app.get('/api', (req, res) => {
     console.log(res.getHeaders());
     res.send("Get API working");
