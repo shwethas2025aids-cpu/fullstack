@@ -35,7 +35,7 @@ const Login = () => {
                 throw new Error(result.msg || 'Login failed');
             }
 
-            localStorage.setItem('token', response.data.jwttoken);
+            localStorage.setItem('token', result.jwttoken);
             setMessage('Login successful!');
 
             navigate('/tasks');

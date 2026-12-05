@@ -1,3 +1,4 @@
+
 const User=require('../models/User');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -50,9 +51,11 @@ const login=async(req,res)=>{
         );
 
         res.cookie('token', token, {
-            httpOnly: true,
-            sameSite: 'lax',
-        });
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: false,
+    path: '/',
+});
 
         res.status(200).json({
             jwttoken: token,

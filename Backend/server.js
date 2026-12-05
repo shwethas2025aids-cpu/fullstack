@@ -6,8 +6,41 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 const errorHandler = require('./middleware/errorMiddleware');
 const cookieParser = require('cookie-parser');
+const http = require('http');
+const { Server } = require('socket.io');
+
+
 
 const app = express();
+const server = http.createServer(app);
+const io = new Server(server, {
+    cors: {
+        origin: 'http://localhost:5173',
+        credentials: true
+    },
+});
+
+io.on("connection",(socket)=>{
+    console.log("user connected");
+    console.log("socket.id",socket.id);
+
+    socket.on("send_message", (message) => {
+    console.log("Message received:", message);
+
+    io.emit("receive_message", message);
+});
+})
+
+io.on("connection",(socket)=>{
+    socket.emit('welcome', "greeting from server to client")
+})
+
+io.on("connection",(socket)=>{
+    socket.on("receive_message",(message)=>{
+        io.emit("receive_message",message)
+    })
+    })
+
 
 // Middleware
 app.use(cors({
@@ -39,6 +72,8 @@ app.get('/api', (req, res) => {
     res.send("Get API working");
 });
 
+require('./sockets/chatSocket')(io)
+
 // Error middleware
 app.use(errorHandler);
 
@@ -47,7 +82,7 @@ const startServer = async () => {
     try {
         await connectDB();
 
-        app.listen(3000, () => {
+        server.listen(3000, () => {
             console.log('Server running on port 3000');
         });
 

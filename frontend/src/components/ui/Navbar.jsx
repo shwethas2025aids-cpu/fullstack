@@ -25,6 +25,8 @@ const Navbar = () => {
 
             <Link to="/ai-chat">AI Chat</Link>
 
+            <Link to="/chat">Chat</Link>
+
         </nav>
     )
 }

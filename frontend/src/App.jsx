@@ -12,6 +12,8 @@ import ProductDetails from './pages/ProductDetails'
 import Register from './hooks/Register'
 import Login from './pages/Login'
 import AIChat from './pages/AIChat';
+import SocketDemo from './SocketDemo';
+import Chat from './pages/Chat';
 
 const App = () => {
 
@@ -20,8 +22,11 @@ const App = () => {
             <Navbar />
 
             <Routes>
+                <Route path="/socket-demo" element={<SocketDemo />} />
 
                 <Route path="/" element={<Home />} />
+
+                <Route path="/chat" element={<Chat />} />
 
                 <Route path="/about" element={<About />} />
 

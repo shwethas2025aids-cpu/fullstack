@@ -1,13 +1,18 @@
 import Students from '../components/Students'
 import { Button } from '../components/ui/button'
+import SocketDemo from '@/SocketDemo';
+import SendMessage from '@/SendMessage';
 
 const Home = () => {
-    let name = 'Varchala'
+    let name = 'Shwetha'
     let age = 19
 
     return (
+        
         <div className="flex flex-col items-center gap-4 p-5">
             <h1>Home Page</h1>
+            <SocketDemo />
+            <SendMessage />
 
             <h2>Welcome {name}</h2>
 
