@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-    baseURL: 'http://localhost:3000',
+    baseURL: 'https://fullstack-4vtb.onrender.com',
     withCredentials: true,
     headers: {
         'Content-Type': 'application/json'
