@@ -9,48 +9,45 @@ const cookieParser = require('cookie-parser');
 const http = require('http');
 const { Server } = require('socket.io');
 
-
-
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server, {
-    cors: {
-        origin: 'http://localhost:5173',
-        credentials: true
-    },
-});
 
-io.on("connection",(socket)=>{
-    console.log("user connected");
-    console.log("socket.id",socket.id);
+const allowedOrigins = [
+    'http://localhost:5173',
+    'https://fullstack-fawn-mu.vercel.app'
+];
 
-    socket.on("send_message", (message) => {
-    console.log("Message received:", message);
-
-    io.emit("receive_message", message);
-});
-})
-
-io.on("connection",(socket)=>{
-    socket.emit('welcome', "greeting from server to client")
-})
-
-io.on("connection",(socket)=>{
-    socket.on("receive_message",(message)=>{
-        io.emit("receive_message",message)
-    })
-    })
-
-
-// Middleware
 app.use(cors({
-    origin: 'http://localhost:5173',
+    origin: allowedOrigins,
     credentials: true
 }));
 
 app.use(helmet());
 app.use(express.json());
 app.use(cookieParser());
+
+const io = new Server(server, {
+    cors: {
+        origin: allowedOrigins,
+        credentials: true
+    }
+});
+
+io.on("connection", (socket) => {
+    console.log("user connected");
+    console.log("socket.id", socket.id);
+
+    socket.on("send_message", (message) => {
+        console.log("Message received:", message);
+        io.emit("receive_message", message);
+    });
+
+    socket.emit('welcome', "greeting from server to client");
+
+    socket.on("receive_message", (message) => {
+        io.emit("receive_message", message);
+    });
+});
 
 // Authentication routes
 app.use('/api/auth', require('./routes/authRoutes'));
@@ -72,7 +69,8 @@ app.get('/api', (req, res) => {
     res.send("Get API working");
 });
 
-require('./sockets/chatSocket')(io)
+// Chat socket
+require('./sockets/chatSocket')(io);
 
 // Error middleware
 app.use(errorHandler);
@@ -82,8 +80,10 @@ const startServer = async () => {
     try {
         await connectDB();
 
-        server.listen(3000, () => {
-            console.log('Server running on port 3000');
+        const PORT = process.env.PORT || 3000;
+
+        server.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
         });
 
     } catch (error) {
